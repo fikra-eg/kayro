@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KAYRO — Real Product Photo Demo</title>
+<!-- Real catalogue product photography: Gildan Heavy Blend 18500 hoodies and 18000 crewneck sweatshirts. Product photographs are genuine retailer/manufacturer catalogue images, used as visual references for this KAYRO demo; they are not evidence of KAYRO's actual stock or manufacturing. Replace with KAYRO-owned photography before representing them as KAYRO inventory. -->
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#6d6d6d;--line:#111;--soft:#f2f2f1;--red:#e32b2b;--old:#e8607a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e0e;--fg:#f2f2f0;--mut:#a0a0a0;--line:#ffffff40;--soft:#1a1a1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0e0e;--fg:#f2f2f0;--mut:#a0a0a0;--line:#ffffff40;--soft:#1a1a1a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:calc(100px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--fg);font-family:Archivo,Helvetica,Arial,sans-serif;font-weight:400;line-height:1.5;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#111;z-index:30}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+.ann{background:#111;color:#fff;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.ann button{color:#fff;font-size:22px;width:36px}
+.hd{background:var(--bg);height:60px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 16px;box-shadow:0 2px 12px #0000001a}
+.hd .l{display:flex;gap:16px}.hd .r{text-align:end}
+.logo{font-weight:900;font-stretch:125%;font-size:27px;letter-spacing:-.03em}
+.bag{position:relative;display:inline-block}
+.bag i{position:absolute;top:-6px;inset-inline-end:-8px;background:var(--red);color:#fff;font:700 10px/16px Archivo;min-width:16px;border-radius:8px;text-align:center;font-style:normal}
+#mp{display:none;position:absolute;inset:100% 0 auto;background:var(--bg);border-bottom:1px solid var(--line);padding:16px}
+#mp.o{display:block}
+#mp input{width:100%;border:1px solid var(--line);padding:12px;border-radius:6px;background:var(--bg);margin-bottom:8px}
+#mp a{display:block;padding:10px 0;font-size:18px;border-bottom:1px solid var(--line)}
+.hero{position:relative;height:min(82svh,660px);overflow:hidden;background:#555;color:#fff}
+.sl{position:absolute;inset:0;opacity:1}
+.sl.on{opacity:1}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 48%}
+.sl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0009 0%,#0005 48%,#0001 100%),linear-gradient(#0000 35%,#0008 100%)}
+.ht{position:absolute;z-index:2;inset:auto 24px 28px;max-width:560px}
+.ht h1{font-size:clamp(38px,8vw,64px);font-weight:700;letter-spacing:.01em;line-height:1.05}
+.ht p{font-size:15px;letter-spacing:.04em;margin:8px 0 18px;text-transform:uppercase}
+.ob{display:block;text-align:center;border:1px solid currentColor;padding:15px 24px;font-weight:600;letter-spacing:.1em;font-size:14px}
+.ht .ob{background:#0000;color:#fff}
+.ct{text-align:center;color:var(--mut);font-size:18px;padding:34px 0 22px}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 10px}
+.strip>a{flex:none;width:min(78vw,420px);aspect-ratio:3/3.4;position:relative;scroll-snap-align:start;display:grid;place-items:center;color:#fff;font-size:26px;letter-spacing:.04em;background-size:cover;background-position:center;isolation:isolate}
+.strip>a:first-child{margin-inline-start:0}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:34px 14px 14px;color:var(--mut);font-size:18px}
+.sh a{font-size:17px}.sh .u{text-decoration:underline}
+.ar{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--red);color:var(--red);margin-inline-start:8px;font-size:18px}
+.ar.f{background:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;background:transparent;border:0}
+.grid>*{background:var(--bg)}
+.pc{display:block;text-align:center;padding-bottom:12px}
+.im{position:relative;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;background:#fff}
+.im img.product-photo{display:block;width:100%;height:100%;object-fit:contain;padding:0;background:#fff}
+.gal .im img.product-photo{padding:0;}
+.li .im img.product-photo{padding:0;}
+.sv{position:absolute;top:0;left:0;background:var(--red);color:#fff;font:700 12px/1 Archivo;letter-spacing:.08em;padding:9px 10px;font-style:normal}
+.pl{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:26px;font-weight:300;box-shadow:0 0 0 6px #ffffff80}
+.pn{padding:10px 8px 2px;font-size:16px}
+.pr{font-size:14px;color:var(--mut)}
+.pr s{color:var(--old);margin-inline-start:6px}
+.sws{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.sws i{width:18px;height:18px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line);display:block}
+.cc{display:grid;place-items:center;text-align:center;padding:14px;position:relative;color:#fff;background:linear-gradient(#0006,#000a),#666}
+.cc div{border:1px solid #fff;position:absolute;inset:14px;display:grid;place-content:center;gap:14px;text-align:center}
+.cc b{font-weight:400;font-size:20px;letter-spacing:.1em}
+.cc span{border:1px solid #fff;padding:8px 22px;letter-spacing:.06em}
+.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;border:0;padding:0 14px 8px;scroll-behavior:smooth}
+.car .pc{flex:none;width:calc(50% - 7px);scroll-snap-align:start;border:0}
+h1.pt{font-weight:300;letter-spacing:.25em;text-align:center;font-size:28px;padding:34px 12px 20px;text-transform:uppercase}
+.sort{margin:0 14px 18px;display:block;width:calc(100% - 28px);border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg);font-weight:500}
+.gal{display:block;position:relative}
+.gal>div{width:100%}
+.gal .im{aspect-ratio:1/1.05}
+.gw{position:relative}
+.pi{padding:22px 14px 120px;max-width:620px}
+.pi .cat{font-size:13px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.pi h1{font-weight:300;font-size:28px;margin:6px 0}
+.pi .pp{font-size:19px;font-weight:600;margin-bottom:22px}.pp s{color:var(--old);font-weight:400;margin-inline-start:8px}
+.lb{margin:14px 0 8px;font-size:15px}
+.szs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.szs button{border:1px solid var(--line);height:52px;color:var(--mut);font-weight:400}
+.szs button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.cw{display:flex;gap:10px}
+.cw button{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px var(--line);border:3px solid var(--bg)}
+.cw button.on{box-shadow:0 0 0 2px var(--fg)}
+.bn{display:block;width:100%;background:var(--fg);color:var(--bg);padding:19px;font-weight:600;font-size:15px;margin-top:20px}
+.row{display:grid;grid-template-columns:1fr 150px;gap:10px;margin-top:10px}
+.row .bn{margin:0;display:flex;align-items:center;justify-content:center;gap:10px}
+.row .bn i{width:24px;height:24px;border-radius:50%;background:#999;color:#fff;display:grid;place-items:center;font-style:normal}
+.qt{border:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;border-radius:6px}
+.qt button{font-size:20px;width:40px;height:100%}
+details{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}
+summary{cursor:pointer;font-weight:500}details p{color:var(--mut);margin-top:8px;font-size:15px}
+.stk{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:15;display:none;grid-template-columns:1fr auto;gap:10px 12px;align-items:center}
+.stk.on{display:grid}.stk .row{margin:0;grid-template-columns:130px 1fr;grid-column:1/-1}
+.stk .bn{margin:0;padding:15px}
+.dr{position:fixed;inset:0;z-index:40;background:#0007;display:none}.dr.o{display:block}
+.dr aside{position:absolute;top:0;bottom:0;right:0;width:min(420px,100%);background:var(--bg);padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px));display:flex;flex-direction:column}
+.li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li .im{aspect-ratio:4/5}.li small{color:var(--mut)}
+.bar{height:4px;background:var(--soft);margin:8px 0}.bar i{display:block;height:100%;background:var(--red)}
+.tr{display:flex;justify-content:space-between;padding:4px 0}
+.ck{display:grid;gap:26px;padding:20px 14px 50px;max-width:980px;margin:auto}
+.ck h2{font-weight:500;font-size:20px;margin-bottom:6px}
+.ck label.f{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+.ck input,.ck select{width:100%;padding:13px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.pay{display:flex;gap:10px;align-items:center;border:1px solid var(--line);padding:14px;margin-top:8px;border-radius:6px}
+.pay:has(input:checked){border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}.pay input{width:auto}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.ok{text-align:center;padding:90px 20px}.ok h1{font-weight:300;letter-spacing:.2em;margin-bottom:10px}.ok .ob{max-width:300px;margin:26px auto 0}
+footer{background:#111;color:#fff;margin-top:50px;padding:40px 20px 30px;font-size:14px}
+footer .logo{font-size:34px}footer p{opacity:.65;margin:10px 0 20px;max-width:40ch}
+footer nav{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:22px;letter-spacing:.08em}
+.why{background:#111;color:#fff;margin-top:50px;padding:54px 20px}
+.why h2{font-weight:300;letter-spacing:.25em;text-align:center;text-transform:uppercase;font-size:26px;margin-bottom:34px}
+.why div.c{display:grid;gap:0;max-width:1100px;margin:auto}
+.why div.c div{border-top:1px solid #ffffff40;padding:22px 4px}
+.why b{display:block;font-weight:600;font-size:20px;margin-bottom:6px}
+.why p{color:#bdbdbd;max-width:42ch}
+@media(min-width:800px){.why div.c{grid-template-columns:repeat(3,1fr);gap:30px}.why div.c div{padding:22px 0}}
+@media(prefers-reduced-motion:reduce){.sl{transition:none}.car{scroll-behavior:auto}}
+@media(min-width:800px){
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px}.car{gap:16px}.car .pc{width:calc(33.333% - 11px)}
+.strip>a{width:calc(33.3% - 10px)}
+.pdp{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;max-width:1200px;margin:auto;padding:20px}
+.pi{padding:10px 0 60px}
+.ck{grid-template-columns:1.2fr 1fr}
+.stk{display:none!important}
+.sl img{object-position:54% 56%}
+}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="ann"><button onclick="an(-1)" aria-label="Previous">‹</button><span id="at"></span><button onclick="an(1)" aria-label="Next">›</button></div>
+<div class="hd"><div class="l"><button onclick="mp()" aria-label="Menu" id="mb"></button><button onclick="mp(1)" aria-label="Search" id="sb"></button></div>
+<a href="#home" class="logo">KAYRO</a>
+<div class="r"><button class="bag" onclick="oc()" aria-label="Open cart"><span id="bi"></span><i id="cn">0</i></button></div></div>
+<div id="mp"><input id="q" placeholder="Search products" oninput="ml()"><div id="ml"></div></div>
+</div>
+<main id="app"></main>
+<footer><div class="logo">KAYRO</div><p>Street cut. Heavy fabric. Designed and made in Egypt.</p>
+<nav><a href="#hoodies">HOODIES</a><a href="#crewnecks">CREWNECKS</a><a href="https://www.tiktok.com" rel="noopener">TIKTOK</a><a href="https://www.instagram.com" rel="noopener">INSTAGRAM</a></nav>
+<div style="opacity:.5">© 2026 KAYRO. Demo storefront: orders and payment connect to the backend later.</div></footer>
+<div class="dr" id="dr" onclick="if(event.target===this)cc()"><aside id="ds"></aside></div>
+<div class="stk" id="stk"></div>
+
+<script>
+const C={burgundy:'#5b1f2b',black:'#151515',stone:'#bdb8ad',navy:'#1d2a4d',olive:'#4e5638',sand:'#d8cbb0',white:'#ecebe6',green:'#24493a'};
+const P=[
+{id:1,n:'Sekka Hoodie Burgundy',k:'h',t:'hood',p:999,o:1399,c:['burgundy']},
+{id:2,n:'Sahar Hoodie Olive',k:'h',t:'hood',p:1099,o:1499,c:['olive']},
+{id:3,n:'Layl Hoodie Black',k:'h',t:'hood',p:999,o:1299,c:['black']},
+{id:4,n:'Rimal Hoodie Stone',k:'h',t:'hood',p:1099,o:1429,c:['stone','navy']},
+{id:5,n:'Nile Washed Hoodie Navy',k:'h',t:'hood',p:1199,c:['navy']},
+{id:6,n:'Cairo Crewneck Sand',k:'s',t:'sweat',p:899,o:1099,c:['sand','black']},
+{id:7,n:'Heavy Boxy Crewneck Black',k:'s',t:'sweat',p:849,c:['black','white']},
+{id:8,n:'Garden Crewneck Olive',k:'s',t:'sweat',p:949,o:1099,c:['olive','sand']},
+{id:9,n:'Washed Crewneck Stone',k:'s',t:'sweat',p:899,c:['stone']},
+{id:10,n:'Essential Crewneck Navy',k:'s',t:'sweat',p:949,o:1099,c:['navy','white']}];
+const SZ=['S','M','L','XL','XXL','XXXL'],AN=['Welcome to KAYRO','Free shipping above 3000 L.E','New drop every Friday'];
+// External studio product-image references used for this storefront concept.
+// Before launch, replace these reference garments with KAYRO's own product photography or licensed assets.
+const IMG={
+ hood:{
+  // Gildan Heavy Blend 18500 — actual catalogue product photos, same front-facing studio setup.
+  burgundy:'https://gildan.se/sites/default/files/styles/product-node/public/18500_7644c_083_g2025_ld_0.jpg?itok=6svJDOq9',
+  black:'https://gildan.se/sites/default/files/styles/product-node/public/18500_426c_036_g2025_ld.jpg?itok=-rvpQneT',
+  olive:'https://gildan.se/sites/default/files/styles/product-node/public/18500_5615c_106_g2025_ld.jpg?itok=AReCjh8-',
+  stone:'https://gildan.se/sites/default/files/styles/product-node/public/18500_7528c_038_g2025_ld.jpg?itok=3HwM-ZNJ',
+  navy:'https://gildan.se/sites/default/files/styles/product-node/public/18500_533c_032-g2025_ld.jpg?itok=WJ4Grn21'
+ },
+ sweat:{
+  // Gildan Heavy Blend 18000 — same real product catalogue style, square white-background photos.
+  sand:'https://gildan.se/sites/default/files/styles/product-node/public/18000_7528c_038_g2025_ld_0.jpg?itok=hZ3lX8vw',
+  black:'https://gildan.se/sites/default/files/styles/product-node/public/18000_426c_036_g2025_ld.jpg?itok=YeFXe9GX',
+  white:'https://gildan.se/sites/default/files/styles/product-node/public/18000_000c_030_g2025_ld_0.jpg?itok=j6IjtkD2',
+  olive:'https://gildan.se/sites/default/files/styles/product-node/public/18000_5615c_106_g2025_ld.jpg?itok=92kyaqcQ',
+  stone:'https://gildan.se/sites/default/files/styles/product-node/public/18000_cg3c_g393_2025_ld.jpg?itok=rtaYwbdK',
+  navy:'https://gildan.se/sites/default/files/styles/product-node/public/18000_533c_032_g2025_ld_0.jpg?itok=ylBJok-c'
+ }
+};
+function productSrc(p,col){return IMG[p.t]?.[col]||IMG[p.t]?.[p.c[0]]||''}
+function productPhoto(p,col,extra=''){return `<img class="product-photo ${extra}" src="${productSrc(p,col)}" alt="${p.n} - ${col}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`}
+
+const IC={m:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h18M3 16h18"/></svg>',s:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',b:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg>'};
+const $=s=>document.querySelector(s),app=$('#app'),f=n=>n.toLocaleString('en-US')+' EGP';
+let cart=[],S={s:'S',c:0,q:1},ai=0;
+$('#mb').innerHTML=IC.m;$('#sb').innerHTML=IC.s;$('#bi').innerHTML=IC.b;
+const pct=p=>p.o?Math.round((1-p.p/p.o)*100):0;
+const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11)};
+function sw(p){return p.c.length>1?`<div class="sws">${p.c.map(c=>`<i style="background:${C[c]}"></i>`).join('')}</div>`:''}
+function card(p){return `<a class="pc" href="#p${p.id}"><div class="im">${productPhoto(p,p.c[0])}${pct(p)?`<i class="sv">SAVE ${pct(p)}%</i>`:''}<b class="pl">+</b></div><div class="pn">${p.n}</div><div class="pr">${f(p.p)}${p.o?`<s>${f(p.o)}</s>`:''}</div>${sw(p)}</a>`}
+function an(d){ai=(ai+d+AN.length)%AN.length;$('#at').textContent=AN[ai]}an(0);
+function mp(s){const m=$('#mp');m.classList.toggle('o');if(m.classList.contains('o')){ml();s&&$('#q').focus()}}
+function ml(){const q=$('#q').value.toLowerCase().trim();$('#ml').innerHTML=q?(P.filter(p=>p.n.toLowerCase().includes(q)).map(p=>`<a href="#p${p.id}" onclick="mp()">${p.n}</a>`).join('')||'<a>No products found</a>'):'<a href="#home" onclick="mp()">Home</a><a href="#hoodies" onclick="mp()">Men Hoodies</a><a href="#crewnecks" onclick="mp()">Men Crewnecks</a>'}
+const HERO_IMAGE='https://images.pexels.com/photos/29600851/pexels-photo-29600851.jpeg?auto=compress&cs=tinysrgb&w=2000';
+function home(){const H=P.filter(x=>x.k==='h'),W=P.filter(x=>x.k==='s');
+return `<div class="hero"><div class="sl on"><img src="${HERO_IMAGE}" alt="KAYRO oversized hoodie streetwear campaign" loading="eager" decoding="async"></div>
+<div class="ht"><h1>HOODIES</h1><p>Street cut. Heavy fabric. Made in Egypt.</p><a class="ob" href="#hoodies">SHOP NOW</a></div></div>
+<div class="ct">Shop By Collection</div>
+<div class="strip"><a href="#hoodies" style="background-image:linear-gradient(#0003,#000a),url('https://images.pexels.com/photos/16255914/pexels-photo-16255914.jpeg?auto=compress&cs=tinysrgb&w=1200')">MEN HOODIES</a><a href="#crewnecks" style="background-image:linear-gradient(#0003,#000a),url('https://images.pexels.com/photos/29851558/pexels-photo-29851558.jpeg?auto=compress&cs=tinysrgb&w=1200')">MEN CREWNECKS</a></div>
+<div class="sh"><span>Best Sellers</span><a href="#hoodies">View All</a></div>
+<div class="grid">${[1,3,6,7].map(i=>card(P.find(p=>p.id===i))).join('')}</div>
+<div class="sh"><span>Men Hoodies</span><span><a class="u" href="#hoodies">View All</a><button class="ar" onclick="sc('hoodcar',-1)" aria-label="Previous hoodies">‹</button><button class="ar f" onclick="sc('hoodcar',1)" aria-label="Next hoodies">›</button></span></div>
+<div class="car" id="hoodcar">${H.slice(0,3).map(card).join('')}</div>
+<div class="sh"><span>Men Crewnecks</span><span><a class="u" href="#crewnecks">View All</a><button class="ar" onclick="sc('car',-1)" aria-label="Previous crewnecks">‹</button><button class="ar f" onclick="sc('car',1)" aria-label="Next crewnecks">›</button></span></div>
+<div class="car" id="car">${W.slice(0,3).map(card).join('')}</div>
+<section class="why"><h2>Why KAYRO</h2><div class="c"><div><b>Heavy fabric</b><p>380 GSM cotton that keeps its shape and color wash after wash.</p></div><div><b>Oversized cut</b><p>Boxy fit with dropped shoulders, designed around how the street actually wears it.</p></div><div><b>Made in Egypt</b><p>Cut and sewn locally in small batches, so every drop stays limited.</p></div></div></section>`}
+function sc(id,d){const c=$('#'+id);if(c)c.scrollBy({left:d*c.clientWidth/2,behavior:'smooth'})}
+function coll(k){const L=P.filter(p=>p.k===k);return `<h1 class="pt">${k==='h'?'Men Hoodies':'Men Crewnecks'}</h1>
+<select class="sort" aria-label="Sort" onchange="so(this.value,'${k}')"><option value="0">Featured</option><option value="1">Price: low to high</option><option value="2">Price: high to low</option><option value="3">Biggest discount</option></select>
+<div class="grid" id="cg">${L.map(card).join('')}</div>`}
+function so(v,k){let L=P.filter(p=>p.k===k);L.sort([()=>0,(a,b)=>a.p-b.p,(a,b)=>b.p-a.p,(a,b)=>pct(b)-pct(a)][v]);$('#cg').innerHTML=L.map(card).join('')}
+function prod(id){const p=P.find(x=>x.id==id);if(!p)return home();const col=p.c[S.c];
+const info=`<div class="pi"><div class="cat">${p.k==='h'?'Men Hoodies':'Men Crewnecks'}</div><h1>${p.n}</h1><div class="pp">${f(p.p)}${p.o?`<s>${f(p.o)}</s>`:''}</div>
+${p.c.length>1?`<div class="lb">Color: ${col}</div><div class="cw">${p.c.map((c,i)=>`<button class="${i==S.c?'on':''}" style="background:${C[c]}" aria-label="${c}" onclick="S.c=${i};rt()"></button>`).join('')}</div>`:''}
+<div class="lb">Size: ${S.s}</div><div class="szs">${SZ.map(s=>`<button class="${s==S.s?'on':''}" onclick="S.s='${s}';rt()">${s}</button>`).join('')}</div>
+<button class="bn" id="buy" onclick="add(${p.id},1)">Buy now</button>
+<div class="row"><button class="bn" onclick="add(${p.id})"><i>+</i>Add To Cart</button>${qt()}</div>
+<details><summary>Fabric and fit</summary><p>380 GSM heavy cotton, oversized boxy fit. Model is 183 cm and wears size L.</p></details>
+<details><summary>Shipping and returns</summary><p>Delivery in 2 to 4 working days across Egypt. Cash on delivery available. Exchange within 14 days.</p></details></div>`;
+return `<div class="pdp"><div class="gw"><div class="gal" id="gal"><div><div class="im">${productPhoto(p,col)}</div></div></div></div>${info}</div>
+<div class="sh"><span>You may also like</span></div><div class="grid">${P.filter(x=>x.k===p.k&&x.id!=p.id).slice(0,4).map(card).join('')}</div>`}
+function qt(){return `<div class="qt"><button onclick="S.q++;rt()" aria-label="More">+</button><span>${S.q}</span><button onclick="S.q=Math.max(1,S.q-1);rt()" aria-label="Less">−</button></div>`}
+function stick(id){const p=P.find(x=>x.id==id),b=$('#stk');if(!p||!$('#buy')){b.classList.remove('on');return}
+b.innerHTML=`<div><div>${p.n}</div><div class="pr">${f(p.p)}${p.o?`<s>${f(p.o)}</s>`:''}</div></div><div></div><div class="row">${qt()}<button class="bn" onclick="add(${p.id},1)">BUY NOW</button></div>`;
+new IntersectionObserver(e=>b.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)).observe($('#buy'))}
+function add(id,go){const k=id+S.s+S.c,x=cart.find(i=>i.k===k);x?x.q+=S.q:cart.push({k,id,s:S.s,c:S.c,q:S.q});S.q=1;upd();go?location.hash='checkout':oc()}
+function qy(k,d){const x=cart.find(i=>i.k===k);x.q+=d;if(x.q<1)cart=cart.filter(i=>i.k!==k);upd();dc()}
+function upd(){$('#cn').textContent=cart.reduce((a,i)=>a+i.q,0)}
+const tot=()=>cart.reduce((a,i)=>a+P.find(p=>p.id==i.id).p*i.q,0),FS=3000,ship=s=>s>=FS||!s?0:80;
+function dc(){const s=tot();$('#ds').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-weight:500">Your cart</h2><button onclick="cc()" aria-label="Close" style="font-size:28px">×</button></div>
+<div class="note">${s>=FS?'You get free shipping.':f(FS-s)+' away from free shipping.'}</div><div class="bar"><i style="width:${Math.min(100,s/FS*100)}%"></i></div>
+<div style="flex:1;overflow:auto">${cart.length?cart.map(i=>{const p=P.find(x=>x.id==i.id);return `<div class="li"><div class="im">${productPhoto(p,p.c[i.c])}</div><div>${p.n}<br><small>${p.c[i.c]} / ${i.s}</small><br>${f(p.p)}</div><div><button onclick="qy('${i.k}',1)" aria-label="More">+</button> ${i.q} <button onclick="qy('${i.k}',-1)" aria-label="Less">−</button></div></div>`}).join(''):'<p style="padding:24px 0;color:var(--mut)">Your cart is empty. Start with the hoodies.</p>'}</div>
+<div class="tr"><span>Subtotal</span><b>${f(s)}</b></div>${cart.length?'<a class="bn" style="text-align:center" href="#checkout" onclick="cc()">CHECKOUT</a>':''}`}
+function oc(){dc();$('#dr').classList.add('o')}function cc(){$('#dr').classList.remove('o')}
+function checkout(){if(!cart.length)return `<div class="ok"><h1>CART IS EMPTY</h1><p>Add a piece first.</p><a class="ob" href="#hoodies">SHOP HOODIES</a></div>`;const s=tot(),sh=ship(s);
+return `<h1 class="pt">Checkout</h1><div class="ck"><form onsubmit="event.preventDefault();cart=[];upd();location.hash='thanks'"><h2>Delivery</h2>
+<label class="f" for="a">Full name</label><input id="a" required><label class="f" for="b">Phone</label><input id="b" type="tel" required><label class="f" for="g">Governorate</label><select id="g"><option>Cairo</option><option>Giza</option><option>Alexandria</option><option>Dakahlia</option><option>Other</option></select><label class="f" for="d">Address</label><input id="d" required>
+<h2 style="margin-top:22px">Payment</h2><label class="pay"><input type="radio" name="pm" checked>Cash on delivery</label><label class="pay"><input type="radio" name="pm">Card</label><label class="pay"><input type="radio" name="pm">Vodafone Cash or InstaPay</label>
+<p class="note">Design only. No real payment happens here.</p><button class="bn">PLACE ORDER</button></form>
+<div><h2>Order summary</h2>${cart.map(i=>{const p=P.find(x=>x.id==i.id);return `<div class="li"><div class="im">${productPhoto(p,p.c[i.c])}</div><div>${p.n}<br><small>${p.c[i.c]} / ${i.s} × ${i.q}</small></div><div>${f(p.p*i.q)}</div></div>`}).join('')}
+<div class="tr" style="margin-top:12px"><span>Subtotal</span>${f(s)}</div><div class="tr"><span>Shipping</span>${sh?f(sh):'Free'}</div><div class="tr" style="font-size:20px"><b>Total</b><b>${f(s+sh)}</b></div></div></div>`}
+function thanks(){return `<div class="ok"><h1>ORDER RECEIVED</h1><p>We will call you to confirm the order. Thank you for choosing KAYRO.</p><a class="ob" href="#hoodies">KEEP SHOPPING</a></div>`}
+function rt(){const h=location.hash.slice(1)||'home';let v;
+if(/^p\d+$/.test(h))v=prod(h.slice(1));else v={home:home,hoodies:()=>coll('h'),crewnecks:()=>coll('s'),checkout:checkout,thanks:thanks}[h]?.()||home();
+app.innerHTML=v;$('#stk').classList.remove('on');
+if(/^p\d+$/.test(h))stick(h.slice(1));
+}
+addEventListener('hashchange',()=>{S={s:'S',c:0,q:1};rt();scrollTo(0,0)});
+rt();
+</script>
+</body>
+</html>
