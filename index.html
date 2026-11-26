@@ -42,7 +42,7 @@ a{color:inherit;text-decoration:none}
 .ht .ob{background:#0000;color:#fff}
 .ct{text-align:center;color:var(--mut);font-size:18px;padding:34px 0 22px}
 .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 10px}
-.strip>a{flex:none;width:min(78vw,420px);aspect-ratio:3/3.4;position:relative;scroll-snap-align:start;display:grid;place-items:center;color:#fff;font-size:26px;letter-spacing:.04em;background-size:cover;background-position:center;isolation:isolate}
+.strip>a{flex:none;width:min(78vw,420px);aspect-ratio:4/5;position:relative;scroll-snap-align:start;display:grid;place-items:center;color:#fff;font-size:26px;letter-spacing:.04em;background-size:cover;background-position:center;isolation:isolate}
 .strip>a:first-child{margin-inline-start:0}
 .sh{display:flex;justify-content:space-between;align-items:center;padding:34px 14px 14px;color:var(--mut);font-size:18px}
 .sh a{font-size:17px}.sh .u{text-decoration:underline}
@@ -196,12 +196,12 @@ function card(p){return `<a class="pc" href="#p${p.id}"><div class="im">${produc
 function an(d){ai=(ai+d+AN.length)%AN.length;$('#at').textContent=AN[ai]}an(0);
 function mp(s){const m=$('#mp');m.classList.toggle('o');if(m.classList.contains('o')){ml();s&&$('#q').focus()}}
 function ml(){const q=$('#q').value.toLowerCase().trim();$('#ml').innerHTML=q?(P.filter(p=>p.n.toLowerCase().includes(q)).map(p=>`<a href="#p${p.id}" onclick="mp()">${p.n}</a>`).join('')||'<a>No products found</a>'):'<a href="#home" onclick="mp()">Home</a><a href="#hoodies" onclick="mp()">Men Hoodies</a><a href="#crewnecks" onclick="mp()">Men Crewnecks</a>'}
-const HERO_IMAGE='https://images.pexels.com/photos/29600851/pexels-photo-29600851.jpeg?auto=compress&cs=tinysrgb&w=2000';
+const HERO_IMAGE='https://i.pinimg.com/736x/d3/99/74/d399741ccd232ac458fd39122cc9404b.jpg';
 function home(){const H=P.filter(x=>x.k==='h'),W=P.filter(x=>x.k==='s');
 return `<div class="hero"><div class="sl on"><img src="${HERO_IMAGE}" alt="KAYRO oversized hoodie streetwear campaign" loading="eager" decoding="async"></div>
 <div class="ht"><h1>HOODIES</h1><p>Street cut. Heavy fabric. Made in Egypt.</p><a class="ob" href="#hoodies">SHOP NOW</a></div></div>
 <div class="ct">Shop By Collection</div>
-<div class="strip"><a href="#hoodies" style="background-image:linear-gradient(#0003,#000a),url('https://images.pexels.com/photos/16255914/pexels-photo-16255914.jpeg?auto=compress&cs=tinysrgb&w=1200')">MEN HOODIES</a><a href="#crewnecks" style="background-image:linear-gradient(#0003,#000a),url('https://images.pexels.com/photos/29851558/pexels-photo-29851558.jpeg?auto=compress&cs=tinysrgb&w=1200')">MEN CREWNECKS</a></div>
+<div class="strip"><a href="#hoodies" style="background-image:linear-gradient(#0003,#000a),url('https://i.pinimg.com/1200x/66/0b/e6/660be62c003c64d7a25b821560ceb55d.jpg')">MEN HOODIES</a><a href="#crewnecks" style="background-image:linear-gradient(#0003,#000a),url('https://i.pinimg.com/1200x/37/87/50/378750f9100e6c4c1189fa0a12630ca9.jpg')">MEN CREWNECKS</a></div>
 <div class="sh"><span>Best Sellers</span><a href="#hoodies">View All</a></div>
 <div class="grid">${[1,3,6,7].map(i=>card(P.find(p=>p.id===i))).join('')}</div>
 <div class="sh"><span>Men Hoodies</span><span><a class="u" href="#hoodies">View All</a><button class="ar" onclick="sc('hoodcar',-1)" aria-label="Previous hoodies">‹</button><button class="ar f" onclick="sc('hoodcar',1)" aria-label="Next hoodies">›</button></span></div>
